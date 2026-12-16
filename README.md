@@ -38,7 +38,36 @@ Close the game. In the game folder, the backup is CapacityLimitBypass.jar.orig. 
 (Change the path if your game is somewhere else.)
 
 When dane releases an official update
-Use dane's new jar and skip this fix. Copy the new jar over the one in your game folder, as the install guide says. If you run this script on a jar that is already fixed, it prints "STOP" and changes nothing. You can delete CapacityLimitBypass.jar.orig once you are on the official version.
+This fix is only a stopgap. Once dane updates CLB for 42.23.0, switch to his version and stop using this one.
+
+How to tell he updated it
+Steam downloads mod updates by itself, but only into its own folder, not into your game folder. Look at this file (change the drive if yours is different):
+
+   D:\Program Files (x86)\Steam\steamapps\workshop\content\108600\2719850086\mods\Capacity Limit Bypass\42.0\CapacityLimitBypass.jar
+
+The old version is 167,558 bytes. If the size is different, or the date is new, he has updated it.
+
+How to switch to his version
+1. Close the game.
+2. Keep a copy of your fixed jar, in case his version does not work yet:
+
+   Copy-Item 'D:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\CapacityLimitBypass.jar' 'D:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\CapacityLimitBypass.jar.patched'
+
+3. Copy his new jar over the one in your game folder:
+
+   Copy-Item 'D:\Program Files (x86)\Steam\steamapps\workshop\content\108600\2719850086\mods\Capacity Limit Bypass\42.0\CapacityLimitBypass.jar' 'D:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\CapacityLimitBypass.jar' -Force
+
+   (You can also do this in File Explorer: copy the file from the first folder and paste it into the game folder, then choose Replace.)
+4. Start the game. "CLB: Loaded" in green on the main menu means his version works. You are done. Do not run the fix script again.
+5. If it does not say "CLB: Loaded", his version may not support your game version yet. Close the game and put the fixed jar back:
+
+   Copy-Item 'D:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\CapacityLimitBypass.jar.patched' 'D:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\CapacityLimitBypass.jar' -Force
+
+Cleaning up
+Once his version works, you can delete CapacityLimitBypass.jar.orig and CapacityLimitBypass.jar.patched from the game folder.
+
+If you run the fix script on a jar that is already fixed or already updated, it prints "STOP" and changes nothing.
 
 If the game updates again
 CLB may break again. This fix is only for the 42.23.0 change.
+
