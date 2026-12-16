@@ -70,4 +70,3 @@ If you run the fix script on a jar that is already fixed or already updated, it 
 
 If the game updates again
 CLB may break again. This fix is only for the 42.23.0 change.
-
