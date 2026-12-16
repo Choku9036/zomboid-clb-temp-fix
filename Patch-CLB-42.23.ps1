@@ -4,7 +4,7 @@
 # Not an official fix. Credit for CLB goes to dane.
 
 # Change this path if your game is installed somewhere else.
-$jar = 'D:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\CapacityLimitBypass.jar'
+$jar = 'C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\CapacityLimitBypass.jar'
 
 $old = 'Lzombie/network/IConnection;Ljava/lang/String;)V'
 $new = 'Lzombie/network/IConnection;Ljava/lang/String;)Z'
